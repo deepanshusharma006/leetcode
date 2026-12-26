@@ -13,23 +13,35 @@
  *     }
  * }
  */
-public class Solution {
-    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
-        if(root == null){
+
+class Solution {
+    public boolean isidentical(TreeNode root, TreeNode subroot){
+        if(root==null && subroot==null){
+            return true;
+        } else if(root==null || subroot==null || root.val!=subroot.val){
             return false;
         }
-        if(isSame(root,subRoot)){
-            return true;
+        if(!isidentical(root.left, subroot.left)){
+            return false;
         }
-        return isSubtree(root.left,subRoot) || isSubtree(root.right,subRoot);
-        
+        if(!isidentical(root.right, subroot.right)){
+            return false;
+        }
+        return true;
     }
-    private boolean isSame(TreeNode root, TreeNode subRoot){
-          if(root == null && subRoot == null) return true;
-        if(root == null || subRoot == null) return false;
-      
-        if(root.val != subRoot.val) return false;
-        return isSame(root.left,subRoot.left) && isSame(root.right,subRoot.right);
+    public boolean subtree(TreeNode root, TreeNode subroot){
+        if(root==null){
+            return false;
+        }
+
+        if(root.val==subroot.val){
+            if(isidentical(root, subroot)){
+                return true;
+            }
+        }
+        return subtree(root.left, subroot) || subtree(root.right, subroot);
+    }
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        return subtree(root, subRoot);
     }
 }
-
